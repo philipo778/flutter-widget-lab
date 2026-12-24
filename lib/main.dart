@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_widgets_lab/shared/widgets/primary_button.dart';
 
+import 'shared/widgets/custom_text_field.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -13,6 +15,10 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
   Future<void> login() async {
     setState(() {
       isLoading = true;
@@ -21,7 +27,7 @@ class _MyAppState extends State<MyApp> {
     try {
       await Future.delayed(const Duration(seconds: 3));
     } finally {
-      if (!mounted) {
+      if (mounted) {
         setState(() {
           isLoading = false;
         });
@@ -29,7 +35,20 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  void submitForm() {
+    if (formKey.currentState!.validate()) {
+      login();
+    }
+  }
+
   bool isLoading = false;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,14 +56,58 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         body: Center(
-          child: PrimaryButton(
-            text: 'Login',
-            loadingText: 'Loging in...',
-            onPressed: login,
-            backgroundColor: Colors.green,
-            width: 300,
-            height: 55,
-            isLoading: isLoading,
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        hintText: 'Enter email',
+                        labelText: 'Email Address',
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        prefixIcon: Icons.email_outlined,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Email is required';
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 20),
+
+                      CustomTextField(
+                        hintText: 'Enter password',
+                        labelText: 'Password',
+                        controller: passwordController,
+                        prefixIcon: Icons.lock_outlined,
+                        obscureText: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Password required';
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 20),
+                      PrimaryButton(
+                        text: 'Login',
+                        loadingText: 'Signing in...',
+                        onPressed: submitForm,
+                        isLoading: isLoading,
+                        backgroundColor: Colors.green,
+                        width: double.infinity,
+                        height: 55,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
