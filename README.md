@@ -1,17 +1,61 @@
-# flutter_widgets_lab
 
-A new Flutter project.
+# Flutter Widget Lab
+
+A practical Flutter learning repository focused on building reusable widgets and understanding Flutter UI components through hands-on implementation.
+
+## Overview
+
+This repository documents my practical journey of learning and implementing Flutter widgets. Each component is developed, tested, and improved through small exercises.
+
+## Learning Objective
+
+- Understand how Flutter widgets work.
+- Build reusable UI components.
+- Manage widget state.
+- Implement form inputs and validation.
+- Understand responsive layouts.
+- Apply clean code and project organization.
+
+## Technologies
+
+- Flutter
+- Dart
+- Android Studio
+- Git and GitHub
+
+## Widgets Implemented
+
+- [x] PrimaryButton
+- [x] CustomTextField
+- [ ] Dropdown components
+- [ ] Checkbox and Switch widgets
+- [ ] Radio selection widgets
+
+## Project Structure
+
+```text
+lib/
+├── shared/
+│   └── widgets/
+│       ├── primary_button.dart
+│       └── custom_text_field.dart
+└── main.dart
+```
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+1. Clone the repository.
+2. Open the project in Android Studio.
+3. Run:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run
+```
+---
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Author
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Philipo | Software engineer
+
+GitHub: https://github.com/philipo778
