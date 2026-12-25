@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_widgets_lab/shared/widgets/custom_dropdown.dart';
 import 'package:flutter_widgets_lab/shared/widgets/primary_button.dart';
 
 import 'shared/widgets/custom_text_field.dart';
@@ -18,6 +19,7 @@ class _MyAppState extends State<MyApp> {
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  String? selectedCourse;
 
   Future<void> login() async {
     setState(() {
@@ -106,6 +108,7 @@ class _MyAppState extends State<MyApp> {
                     ],
                   ),
                 ),
+                CustomDropdown()
               ],
             ),
           ),
