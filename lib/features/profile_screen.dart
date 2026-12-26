@@ -1,6 +1,7 @@
 import 'dart:ffi';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_widgets_lab/shared/widgets/stat_items.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -58,6 +59,87 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Philipo john samwel',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 4),
+              Text(
+                'Software engineer',
+                style: TextStyle(color: Colors.grey, fontSize: 18),
+              ),
+
+              SizedBox(height: 4),
+              Text(
+                'johnphilipo778@gmail.com',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+              SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.edit),
+                  label: Text('Edit Profile'),
+                  style: OutlinedButton.styleFrom(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+              Card(
+                elevation: 0,
+                color: Color(0xFFF7F7F8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(16),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 18),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      StatItems(label: 'Projects', value: '12'),
+                      StatItems(label: 'Ratings', value: '4.9'),
+                      StatItems(label: 'Experiences', value: '3 Yrs'),
+                    ],
+                  ),
+                ),
+              ),
+              Column(
+                children: [
+                  const SizedBox(height: 20),
+                  ProfileTile(
+                    icon: Icons.person_outline,
+                    title: 'Account Details',
+                    onTap: () {},
+                  ),
+                  ProfileTile(
+                    icon: Icons.lock_outline,
+                    title: 'Privacy & Security',
+                    onTap: () {},
+                  ),
+                  ProfileTile(
+                    icon: Icons.notifications_outlined,
+                    title: 'Notifications',
+                    onTap: () {},
+                  ),
+                  ProfileTile(
+                    icon: Icons.help_outline,
+                    title: 'Help & Support',
+                    onTap: () {},
+                  ),
+                  const Divider(height: 28),
+                  ProfileTile(
+                    icon: Icons.logout,
+                    title: 'Log Out',
+                    color: Colors.red,
+                    onTap: () {},
                   ),
                 ],
               ),
