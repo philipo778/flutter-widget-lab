@@ -19,6 +19,7 @@ class _MyAppState extends State<MyApp> {
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
   String? selectedCourse;
 
   Future<void> login() async {
@@ -96,6 +97,31 @@ class _MyAppState extends State<MyApp> {
                         },
                       ),
                       SizedBox(height: 20),
+
+                      CustomDropdown(
+                        labelText: 'Select courses',
+                        items: [
+                          'software engineerin',
+                          'computer science',
+                          'Multmedia technology',
+                          'Computer Networking and information system engineering',
+                          'information system',
+                          'Cyber security',
+                        ],
+                        initialValue: selectedCourse,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedCourse = value;
+                          });
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please select a course';
+                          }
+                          return null;
+                        },
+                      ),
+
                       PrimaryButton(
                         text: 'Login',
                         loadingText: 'Signing in...',
@@ -108,7 +134,6 @@ class _MyAppState extends State<MyApp> {
                     ],
                   ),
                 ),
-                CustomDropdown()
               ],
             ),
           ),
